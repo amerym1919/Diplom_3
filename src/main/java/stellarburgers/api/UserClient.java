@@ -1,5 +1,6 @@
 package stellarburgers.api;
 
+import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import stellarburgers.model.User;
 
@@ -19,6 +20,7 @@ public class UserClient {
     private static final String USER_PATH =
             "/api/auth/user";
 
+    @Step("Создать пользователя через API")
     public Response createUser(User user) {
         return given()
                 .baseUri(BASE_URL)
@@ -28,6 +30,7 @@ public class UserClient {
                 .post(REGISTER_PATH);
     }
 
+    @Step("Авторизовать пользователя через API")
     public Response loginUser(User user) {
         return given()
                 .baseUri(BASE_URL)
@@ -37,6 +40,7 @@ public class UserClient {
                 .post(LOGIN_PATH);
     }
 
+    @Step("Удалить пользователя через API")
     public Response deleteUser(String accessToken) {
         return given()
                 .baseUri(BASE_URL)
@@ -45,6 +49,7 @@ public class UserClient {
                 .delete(USER_PATH);
     }
 
+    @Step("Удалить тестового пользователя, если он существует")
     public void deleteUserIfExists(User user) {
 
         Response response = loginUser(user);

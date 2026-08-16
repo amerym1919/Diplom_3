@@ -1,5 +1,6 @@
 package stellarburgers.page;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -34,6 +35,7 @@ public class RegisterPage {
                 new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    @Step("Зарегистрировать пользователя")
     public void register(
             String name,
             String email,
@@ -59,12 +61,14 @@ public class RegisterPage {
         ).click();
     }
 
+    @Step("Нажать ссылку «Войти» на странице регистрации")
     public void clickLogin() {
         wait.until(
                 ExpectedConditions.elementToBeClickable(loginLink)
         ).click();
     }
 
+    @Step("Проверить отображение ошибки «Некорректный пароль»")
     public boolean isPasswordErrorDisplayed() {
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(

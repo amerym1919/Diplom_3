@@ -1,5 +1,6 @@
 package stellarburgers.page;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -9,7 +10,6 @@ import java.time.Duration;
 
 public class MainPage {
 
-    private final WebDriver driver;
     private final WebDriverWait wait;
 
     private final By loginButton =
@@ -31,17 +31,18 @@ public class MainPage {
             By.xpath("//button[text()='Оформить заказ']");
 
     public MainPage(WebDriver driver) {
-        this.driver = driver;
         this.wait =
                 new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
+    @Step("Нажать кнопку «Войти в аккаунт»")
     public void clickLoginButton() {
         wait.until(
                 ExpectedConditions.elementToBeClickable(loginButton)
         ).click();
     }
 
+    @Step("Нажать кнопку «Личный Кабинет»")
     public void clickPersonalAccount() {
         wait.until(
                 ExpectedConditions.elementToBeClickable(
@@ -50,24 +51,28 @@ public class MainPage {
         ).click();
     }
 
+    @Step("Перейти в раздел «Булки»")
     public void clickBuns() {
         wait.until(
                 ExpectedConditions.elementToBeClickable(bunsTab)
         ).click();
     }
 
+    @Step("Перейти в раздел «Соусы»")
     public void clickSauces() {
         wait.until(
                 ExpectedConditions.elementToBeClickable(saucesTab)
         ).click();
     }
 
+    @Step("Перейти в раздел «Начинки»")
     public void clickFillings() {
         wait.until(
                 ExpectedConditions.elementToBeClickable(fillingsTab)
         ).click();
     }
 
+    @Step("Проверить отображение кнопки «Оформить заказ»")
     public boolean isOrderButtonDisplayed() {
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(
@@ -76,18 +81,21 @@ public class MainPage {
         ).isDisplayed();
     }
 
+    @Step("Проверить, что раздел «Булки» активен")
     public boolean isBunsSelected() {
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(bunsTab)
         ).getAttribute("class").contains("current");
     }
 
+    @Step("Проверить, что раздел «Соусы» активен")
     public boolean isSaucesSelected() {
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(saucesTab)
         ).getAttribute("class").contains("current");
     }
 
+    @Step("Проверить, что раздел «Начинки» активен")
     public boolean isFillingsSelected() {
         return wait.until(
                 ExpectedConditions.visibilityOfElementLocated(fillingsTab)
